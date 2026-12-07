@@ -50,3 +50,31 @@
   });
   renderOrder();
 })();
+
+(() => {
+  const videos = [...document.querySelectorAll(".collage-page video")];
+  if (!videos.length) return;
+
+  videos.forEach((video) => {
+    const list = (video.dataset.playlist || "").split(/\s+/).filter(Boolean);
+    if (list.length < 2) return;
+    let index = 0;
+    video.addEventListener("ended", () => {
+      index = (index + 1) % list.length;
+      video.src = list[index];
+      if (video.dataset.inView === "1") video.play().catch(() => {});
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.dataset.inView = isIntersecting ? "1" : "0";
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.6 });
+  videos.forEach((video) => observer.observe(video));
+})();
