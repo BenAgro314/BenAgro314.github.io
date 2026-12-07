@@ -1,6 +1,17 @@
 {
-  "updated": "2026-10-25",
+  "updated": "2026-12-06",
   "entries": [
+    {
+      "date": "2026-12-06",
+      "name": "1-4-7",
+      "grade": "V11",
+      "gradeOpinion": "hard",
+      "style": "send",
+      "area": "",
+      "region": "Yosemite Valley",
+      "rating": 4,
+      "notes": ""
+    },
     {
       "date": "2026-10-25",
       "name": "Left Warmup",
