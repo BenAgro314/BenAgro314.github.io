@@ -109,3 +109,12 @@
 @media (prefers-reduced-motion: reduce) {
   .photo img { transition: none; }
 }
+
+.photo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  background: white;
+}
