@@ -141,6 +141,12 @@
   line-height: 1.4;
 }
 
+.log-entry__videos {
+  margin: 5px 0 0;
+  color: var(--subtle);
+  font-size: 11px;
+}
+
 .log-entry__meta {
   display: grid;
   justify-items: end;

@@ -22,7 +22,7 @@ Each entry uses this shape:
 }
 ```
 
-Use `null` for an unknown date. `gradeOpinion` can be `"soft"`, `"hard"`, or empty. `style` can be `"flash"`, `"onsight"`, `"redpoint"`, or `"send"` when the style was not recorded. Ratings run from 0 (not recorded) to 5. Optional `attempts` records a positive integer attempt count, displayed as “1 try” or “N tries”.
+Use `null` for an unknown date. `gradeOpinion` can be `"soft"`, `"hard"`, or empty. `style` can be `"flash"`, `"onsight"`, `"redpoint"`, or `"send"` when the style was not recorded. Ratings run from 0 (not recorded) to 5. Optional `attempts` records a positive integer attempt count, displayed as “1 try” or “N tries”. Optional `videos` lists links to clips of the climb (site-root paths such as `blogs/yosemite-photo-collage.html#clip-1-4-7-a`, or full URLs), shown under the notes.
 
 ## Location sources (September 28, 2026)
 

@@ -82,6 +82,18 @@
     const place = [clean(entry.area), clean(entry.region)].filter(Boolean).join(" · ");
     body.append(element("span", "log-entry__place", place));
     if (clean(entry.notes)) body.append(element("p", "log-entry__notes", entry.notes));
+    const videos = Array.isArray(entry.videos) ? entry.videos.filter((url) => typeof url === "string" && url) : [];
+    if (videos.length) {
+      const links = element("p", "log-entry__videos", videos.length > 1 ? "Videos: " : "");
+      videos.forEach((url, index) => {
+        const link = document.createElement("a");
+        link.href = /^(https?:)?\/\//.test(url) ? url : `../${url}`;
+        link.textContent = videos.length > 1 ? String(index + 1) : "Video";
+        if (index) links.append(" · ");
+        links.append(link);
+      });
+      body.append(links);
+    }
 
     const meta = element("div", "log-entry__meta");
     meta.append(element("span", "log-entry__style", entry.style || "send"));

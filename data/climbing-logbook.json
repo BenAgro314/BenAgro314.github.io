@@ -10,7 +10,11 @@
       "area": "Highway 140",
       "region": "Yosemite Valley",
       "rating": 4,
-      "notes": "Fun day and send with Sam McQueen"
+      "notes": "Fun day and send with Sam McQueen",
+      "videos": [
+        "blogs/yosemite-photo-collage.html#clip-1-4-7-a",
+        "blogs/yosemite-photo-collage.html#clip-1-4-7-b"
+      ]
     },
     {
       "date": "2026-10-25",
