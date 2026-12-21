@@ -111,7 +111,8 @@ section:first-of-type { border: 0; }
   transform: scale(.82);
   transform-origin: center;
 }
-#sec-about .icons li a.icon-goodreads {
+#sec-about .icons li a.icon-goodreads,
+#sec-about .icons li a.icon-photos {
   transform: scale(.82);
   transform-origin: center;
 }
@@ -223,7 +224,7 @@ html { font-size: 16px; }
 #sec-about .icons { flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }
 #sec-about .icons li a { width: auto; height: auto; gap: 5px; font-size: 14px; text-decoration: none; }
 #sec-about .icons li a::after { content: attr(title); font: 13px/1 var(--font-ui); text-decoration: underline; }
-#sec-about .icons li a.icon-sendage, #sec-about .icons li a.icon-goodreads { transform: none; }
+#sec-about .icons li a.icon-sendage, #sec-about .icons li a.icon-goodreads, #sec-about .icons li a.icon-photos { transform: none; }
 #sec-about p { font-size: 18px; max-width: 760px; }
 
 /* 4. Work: full-width ledger — italic date | logo (centred) | title + description */
