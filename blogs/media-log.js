@@ -27,7 +27,7 @@
     other: { label: "Other", one: "other", verbs: verbs.any },
     all: { label: "All media", one: "", verbs: verbs.any }
   };
-  const statuses = ["done", "want", "current", "dropped", "favorites", "all"];
+  const statuses = ["done", "want", "current", "dropped", "all"];
   const defaults = { type: "book", status: "done", sort: "date" };
   const siteNames = {
     "goodreads.com": "Goodreads",
@@ -42,7 +42,7 @@
   const state = { ...defaults };
   const clean = (value) => String(value || "").trim();
   const typeOf = (entry) => (types[entry.type] && entry.type !== "all" ? entry.type : "other");
-  const statusLabel = (key, type) => ({ favorites: "Favorites", all: "Everything" })[key] || types[type].verbs[key];
+  const statusLabel = (key, type) => (key === "all" ? "Everything" : types[type].verbs[key]);
   const dateOf = (entry) => entry.finished || entry.added || "";
   const sortTitle = (entry) => clean(entry.title).replace(/^["“'‘]/, "").replace(/^(the|a|an)\s+/i, "");
   const lastName = (entry) => clean(entry.creator).replace(/,?\s+(Jr|Sr)\.?$/, "").split(/\s+/).at(-1) || "";
@@ -93,7 +93,7 @@
   };
 
   const inType = (entry) => state.type === "all" || typeOf(entry) === state.type;
-  const inStatus = (entry, key) => key === "all" || (key === "favorites" ? Boolean(entry.favorite) : entry.status === key);
+  const inStatus = (entry, key) => key === "all" || entry.status === key;
 
   const renderEntry = (entry) => {
     const row = element("article", "media-entry");
@@ -112,13 +112,6 @@
     const body = element("div", "media-entry__body");
     const title = element("h3", "media-entry__title");
     title.append(entry.url ? link(entry.url, entry.title) : entry.title);
-    if (entry.favorite) {
-      const heart = element("span", "media-entry__favorite", " ♥");
-      heart.title = "Favorite";
-      heart.setAttribute("role", "img");
-      heart.setAttribute("aria-label", "Favorite");
-      title.append(heart);
-    }
     body.append(title);
 
     const year = entry.year == null ? "" : entry.year < 0 ? `${-entry.year} BC` : String(entry.year);
@@ -139,7 +132,7 @@
       rating.title = `${entry.rating} out of 5`;
       meta.append(rating);
     }
-    if (state.status === "favorites" || state.status === "all") {
+    if (state.status === "all") {
       meta.append(element("span", "media-entry__state", types[typeOf(entry)].verbs[entry.status] || ""));
     }
     const when = dateOf(entry);

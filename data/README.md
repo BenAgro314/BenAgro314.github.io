@@ -64,7 +64,6 @@ To add something, put a line in `entries` (order does not matter) and change the
 - `type`: `book`, `movie`, `show`, `podcast` or `other`.
 - `status`: `done`, `want`, `current` (in progress) or `dropped` (did not finish).
 - `rating`: 0.5 to 5, half stars allowed. Leave it out if unrated.
-- `favorite`: `true` puts it in the Favorites tab.
 - `review`: plain text; `\n` starts a new line.
 - `added`, `started`, `finished`: `YYYY-MM-DD`. The log sorts by `finished`, or `added` when there is no finish date.
 - `url`: Goodreads, IMDb, Letterboxd or any other page. The link label comes from the site.
