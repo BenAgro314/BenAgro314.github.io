@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../images/headshot.jpeg" />
+    <title>Reading Log — Ben Agro</title>
+    <meta name="description" content="Books, movies, shows and podcasts Ben Agro has finished or wants to get to, with ratings and notes." />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="article.css" />
+    <link rel="stylesheet" href="logbook.css?v=20261206-videos" />
+    <link rel="stylesheet" href="media-log.css?v=20261225" />
+    <script src="media-log.js?v=20261225" defer></script>
+  </head>
+
+  <body id="top">
+    <div class="index-banner"><span>BEN AGRO'S HOME PAGE</span><span>READING LOG</span><span>EST. 2021</span></div>
+    <div class="nav-div">
+      <div class="nav-background">
+        <nav class="nav-bar">
+          <ul>
+            <li><a href="../index.html#sec-about">Home</a></li>
+            <li><a href="../index.html#sec-experience">Work</a></li>
+            <li><a href="../index.html#sec-climbing">Climbing</a></li>
+            <li><a href="../index.html#sec-publications">Publications</a></li>
+            <li><a href="../index.html#sec-projects">Past Projects</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <main class="page logbook-page media-page">
+      <div class="article-breadcrumb"><a href="../index.html">Ben Agro</a> / Reading log</div>
+      <h1 class="blog-title">Reading Log</h1>
+      <div class="blog-date">Books, movies, shows, podcasts · Last updated <time id="media-updated" datetime="2026-12-25">December 25, 2026</time></div>
+
+      <section id="sec-intro">
+        <p>What I have read and want to read, with movies, shows and podcasts to come. Books imported from <a href="https://www.goodreads.com/user/show/145033699">my Goodreads</a> in December 2026.</p>
+      </section>
+
+      <section class="logbook-tools" aria-label="Filter the reading log">
+        <p class="logbook-summary" id="media-summary">Loading log…</p>
+        <div class="media-tabs" id="media-types" role="group" aria-label="Media type"></div>
+        <div class="media-tabs media-tabs--status" id="media-statuses" role="group" aria-label="List"></div>
+        <div class="logbook-filters media-filters">
+          <label>
+            <span>Search</span>
+            <input id="media-search" type="search" placeholder="Title, author, series or review" autocomplete="off" />
+          </label>
+          <label>
+            <span>Sort</span>
+            <select id="media-sort">
+              <option value="date">Date (newest)</option>
+              <option value="rating">Rating (highest)</option>
+              <option value="title">Title (A–Z)</option>
+              <option value="creator">Author / creator (A–Z)</option>
+              <option value="year">Release year (newest)</option>
+            </select>
+          </label>
+          <label class="media-check"><input id="media-reviewed" type="checkbox" /> <span>With reviews only</span></label>
+          <button id="media-reset" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="logbook-results" aria-labelledby="media-results-heading">
+        <h2 id="media-results-heading" class="visually-hidden">Entries</h2>
+        <p id="media-status" class="logbook-status" aria-live="polite"></p>
+        <div id="media-list"></div>
+        <noscript><p>This log needs JavaScript to read its data file.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="website-footer logbook-footer">
+      <div class="footer-content"><a href="#top">↑ top</a> · <a href="../index.html">home</a> · <a href="https://www.goodreads.com/user/show/145033699">Goodreads</a></div>
+    </footer>
+  </body>
+</html>

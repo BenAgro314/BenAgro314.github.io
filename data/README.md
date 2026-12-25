@@ -50,3 +50,22 @@ Sub-locations remain unverified for The Gremlin, The Gremlin Left, Sideswiped, T
 ## Location source (October 12, 2026)
 
 Demon on a Leash: Kirkwood Lake / Lost World, Tahoe, per [Mountain Project](https://www.mountainproject.com/area/124923092/lost-world). The logbook retains the climber’s supplied V9 grade and soft opinion.
+
+# Reading log data
+
+`blogs/media-log.html` reads `media-log.json`. It holds books, movies, shows, podcasts and anything else, one entry per line. The books were imported from Goodreads on December 25, 2026.
+
+To add something, put a line in `entries` (order does not matter) and change the top-level `updated` date. Only `type`, `status`, `title` and `added` are needed:
+
+```json
+{"type": "movie", "status": "done", "title": "Example Film", "creator": "Example Director", "year": 2020, "rating": 4.5, "review": "Your notes.", "added": "2026-12-25", "finished": "2026-12-25", "url": "https://www.imdb.com/title/..."}
+```
+
+- `type`: `book`, `movie`, `show`, `podcast` or `other`.
+- `status`: `done`, `want`, `current` (in progress) or `dropped` (did not finish).
+- `rating`: 0.5 to 5, half stars allowed. Leave it out if unrated.
+- `favorite`: `true` puts it in the Favorites tab.
+- `review`: plain text; `\n` starts a new line.
+- `added`, `started`, `finished`: `YYYY-MM-DD`. The log sorts by `finished`, or `added` when there is no finish date.
+- `url`: Goodreads, IMDb, Letterboxd or any other page. The link label comes from the site.
+- `series`, `creator`, `year` (negative for BC), `cover` (image address or site path), `reviewUrl`, `isbn13`, `pages`: optional.
