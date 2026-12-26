@@ -63,7 +63,7 @@
   };
   const groupLabel = (entry) => {
     switch (state.sort) {
-      case "rating": return entry.rating ? stars(entry.rating) : "Unrated";
+      case "rating": return entry.rating ? String(entry.rating) : "Unrated";
       case "title": return initial(sortTitle(entry));
       case "creator": return initial(lastName(entry));
       case "year": return entry.year == null ? "Year unknown" : entry.year < 1900 ? "Before 1900" : `${Math.floor(entry.year / 10) * 10}s`;
@@ -82,7 +82,16 @@
     node.href = href;
     return node;
   };
-  const stars = (rating) => "★".repeat(Math.floor(rating)) + (rating % 1 ? "½" : "");
+  // Whole stars as text, then one partly filled star for the remainder (3.5 → three and a half).
+  const stars = (rating) => {
+    const nodes = ["★".repeat(Math.floor(rating))];
+    if (rating % 1) {
+      const part = element("span", "media-star-part", "★");
+      part.style.setProperty("--fill", `${(rating % 1) * 100}%`);
+      nodes.push(part);
+    }
+    return nodes;
+  };
   const formatDate = (value, month = "short") => new Intl.DateTimeFormat("en-US", {
     month, day: "numeric", year: "numeric", timeZone: "UTC"
   }).format(new Date(`${value}T00:00:00Z`));
@@ -126,7 +135,8 @@
 
     const meta = element("div", "media-entry__meta");
     if (entry.rating) {
-      const rating = element("span", "media-entry__rating", stars(entry.rating));
+      const rating = element("span", "media-entry__rating");
+      rating.append(...stars(entry.rating));
       rating.setAttribute("role", "img");
       rating.setAttribute("aria-label", `${entry.rating} out of 5 stars`);
       rating.title = `${entry.rating} out of 5`;
@@ -197,7 +207,16 @@
     });
     groups.forEach((members, label) => {
       const section = element("section", "log-year");
-      const heading = element("h2", "log-year__heading", label);
+      const heading = element("h2", "log-year__heading");
+      if (state.sort === "rating" && members[0].rating) {
+        const rating = element("div", "media-heading-stars");
+        rating.append(...stars(members[0].rating));
+        rating.setAttribute("role", "img");
+        rating.setAttribute("aria-label", `${label} out of 5 stars`);
+        heading.append(rating);
+      } else {
+        heading.append(label);
+      }
       heading.append(element("span", "", String(members.length)));
       section.append(heading, ...members.map(renderEntry));
       list.append(section);
